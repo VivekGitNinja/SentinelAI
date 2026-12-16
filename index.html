@@ -189,7 +189,7 @@
   .rule-src{display:none;padding:0 4px 16px}
   .rule-item.open .rule-src{display:block}
   .rule-src pre{background:#0B0B0A;border:1px solid var(--line2);border-radius:12px;padding:15px;font-family:var(--fm);font-size:12px;line-height:1.7;overflow:auto;white-space:pre-wrap;color:#A7F3D0}
-  .editor{width:100%;min-height:400px;background:#0B0B0A;border:1px solid var(--line);border-radius:14px;color:#A7F3D0;font-family:var(--fm);font-size:13px;line-height:1.7;padding:16px;resize:vertical}
+  .editor{width:100%;min-height:400px;white-space:pre;overflow:auto;background:#0B0B0A;border:1px solid var(--line);border-radius:14px;color:#A7F3D0;font-family:var(--fm);font-size:13px;line-height:1.7;padding:16px;resize:vertical}
   .editor:focus{border-color:var(--grn);outline:none}
   .parse-status{font-family:var(--fm);font-size:12.5px;margin-top:12px;padding:12px 14px;border-radius:10px;line-height:1.6}
   .parse-status.ok{background:rgba(52,211,153,.1);color:var(--grn)}
@@ -414,7 +414,7 @@
       </div>
       <div>
         <h3 class="studio-h">Custom rule editor</h3>
-        <textarea class="editor" id="ruleEditor" spellcheck="false"></textarea>
+        <textarea class="editor" id="ruleEditor" spellcheck="false" wrap="off"></textarea>
         <div class="scan-row">
           <button class="btn btn-grn" id="parseRuleBtn">Parse & arm rule</button>
           <button class="btn btn-ghost" id="resetRulesBtn">Reset rule pack</button>
