@@ -355,6 +355,7 @@ function esc(s){
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 function sevClass(s){ return (s || 'medium').toLowerCase(); }
+function prettyName(name){ return String(name).replace(/([a-z])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2'); }
 
 /* ================= scanner UI ================= */
 function highlightedHtml(text, scan){
@@ -398,9 +399,12 @@ function runScan(){
   }[scan.action];
   var arcColor = { allow: '#34D399', flag: '#FBBF24', redact: '#22D3EE', block: '#F87171' }[scan.action];
   var html = '<div class="verdict ' + scan.action + '"><span class="badge">' + scan.action.toUpperCase() + '</span><span class="vt">' + verdictText + '</span></div>';
-  html += '<div class="gauge-row"><svg class="gauge" viewBox="0 0 150 86" aria-hidden="true">' +
+  html += '<div class="gauge-row"><svg class="gauge" viewBox="0 0 150 92" aria-hidden="true">' +
     '<path d="M10 78 A66 66 0 0 1 140 78" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="12" stroke-linecap="round"/>' +
-    '<path d="M10 78 A66 66 0 0 1 140 78" fill="none" stroke="' + arcColor + '" stroke-width="12" stroke-linecap="round" stroke-dasharray="208" stroke-dashoffset="' + (208 - 208 * scan.score / 100) + '" style="transition:stroke-dashoffset 1s var(--ease)"/></svg>' +
+    '<path d="M10 78 A66 66 0 0 1 140 78" fill="none" stroke="' + arcColor + '" stroke-width="12" stroke-linecap="round" stroke-dasharray="208" stroke-dashoffset="' + (208 - 208 * scan.score / 100) + '" style="transition:stroke-dashoffset 1s var(--ease)"/>' +
+    '<text x="10" y="90" fill="rgba(242,239,233,.45)" font-size="8" font-family="JetBrains Mono">0</text>' +
+    '<text x="71" y="16" fill="rgba(242,239,233,.45)" font-size="8" font-family="JetBrains Mono">50</text>' +
+    '<text x="128" y="90" fill="rgba(242,239,233,.45)" font-size="8" font-family="JetBrains Mono">100</text></svg>' +
     '<div><div class="score-num" style="color:' + arcColor + '">' + scan.score + '</div><div class="score-lbl">Threat score / 100</div></div>' +
     '<div style="flex:1;font-size:13px;color:var(--mut)">' +
     (scan.signals.length ? 'Evasion signals: <b style="color:var(--amb)">' + esc(scan.signals.join(', ')) + '</b>' : 'No evasion signals detected.') +
@@ -562,7 +566,7 @@ function runBatch(){
     scans.map(function(s, i){
       return '<tr><td>' + (i + 1) + '</td><td class="prompt-cell">' + esc(s.prompt.length > 110 ? s.prompt.slice(0, 110) + '…' : s.prompt) + '</td>' +
         '<td><span class="act ' + s.action + '">' + s.action + '</span></td><td>' + s.score + '</td>' +
-        '<td>' + (s.matches.map(function(m){ return esc(m.rule.name); }).join(', ') || '—') + '</td></tr>';
+        '<td>' + (s.matches.map(function(m){ return esc(prettyName(m.rule.name)); }).join(', ') || '—') + '</td></tr>';
     }).join('') + '</table></div>';
   box.innerHTML = html;
   $('batchExport').style.display = '';
@@ -604,7 +608,7 @@ function renderDashboard(){
     $('dashCats').innerHTML = '<p class="empty-note">Run some scans — category breakdown will appear here.</p>';
   } else {
     var max = cats[catKeys[0]];
-    $('dashCats').innerHTML = catKeys.map(function(c){
+    $('dashCats').innerHTML = '<p class="empty-note" style="margin-bottom:12px;font-size:12px">One prompt can match several rules, so category counts can exceed prompts scanned.</p>' + catKeys.map(function(c){
       return '<div class="cat-row"><div class="cl"><span>' + esc(c) + '</span><span>' + cats[c] + '</span></div><div class="cat-bar"><i style="width:' + Math.round(cats[c] / max * 100) + '%"></i></div></div>';
     }).join('');
   }
@@ -614,7 +618,7 @@ function renderDashboard(){
     return;
   }
   $('dashClear').style.display = '';
-  $('dashHistory').innerHTML = h.slice(0, 7).map(function(x){
+  $('dashHistory').innerHTML = h.slice(0, 5).map(function(x){
     var when = new Date(x.when).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ' · ' + new Date(x.when).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
     return '<div class="hist-item"><div><b>' + esc(x.preview) + (x.preview.length >= 60 ? '…' : '') + '</b><div class="when">' + when + ' · score ' + x.score + '</div></div><span class="act ' + x.action + '">' + x.action + '</span></div>';
   }).join('');
