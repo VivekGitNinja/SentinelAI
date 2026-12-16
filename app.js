@@ -423,7 +423,7 @@ function runScan(){
   html += '<div class="highlight-box">' + highlightedHtml(scan.normalized, scan) + '</div>';
   if (scan.action === 'redact' || scan.action === 'block'){
     var red = redactText(scan.normalized, scan);
-    if (red.count) html += '<div class="redacted-box"><span style="color:var(--cyn);font-size:11px;letter-spacing:.14em">REDACTED OUTPUT (' + red.count + ' spans masked)</span>\n' + esc(red.text) + '</div>';
+    if (red.count) html += '<div class="redacted-box"><span style="color:var(--cyn);font-size:11px;letter-spacing:.14em">REDACTED OUTPUT (' + red.count + (red.count === 1 ? ' span' : ' spans') + ' masked)</span>\n' + esc(red.text) + '</div>';
   }
   html += '<div class="result-actions"><button class="btn btn-ghost" id="copyReport">Copy report</button><button class="btn btn-ghost" id="downloadReport">Download JSON</button></div>';
   box.innerHTML = html;
