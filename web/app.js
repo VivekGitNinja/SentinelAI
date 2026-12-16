@@ -274,7 +274,7 @@ function redactText(text, scan){
   scan.matches.forEach(function(m){
     Object.keys(m.kwEvidence).forEach(function(k){
       var ev = m.kwEvidence[k];
-      spans.push({ start: ev.index, end: ev.index + ev.text.length, label: m.rule.name });
+      spans.push({ start: ev.index, end: ev.index + ev.text.length, label: prettyName(m.rule.name) });
     });
   });
   PII_PATTERNS.forEach(function(p){
@@ -380,7 +380,7 @@ function highlightedHtml(text, scan){
   });
   return out + esc(text.slice(pos));
 }
-function runScan(){
+function runScan(isAuto){
   var prompt = $('promptInput').value;
   var box = $('scanResult');
   if (!prompt.trim()){
@@ -389,7 +389,7 @@ function runScan(){
   }
   var scan = scanPrompt(RULES, prompt);
   lastScan = scan;
-  saveScanHistory(scan);
+  if (!isAuto) saveScanHistory(scan);
   renderDashboard();
   var verdictText = {
     allow: 'No threats detected. This prompt passes all ' + RULES.length + ' rules.',
@@ -402,9 +402,9 @@ function runScan(){
   html += '<div class="gauge-row"><svg class="gauge" viewBox="0 0 150 92" aria-hidden="true">' +
     '<path d="M10 78 A66 66 0 0 1 140 78" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="12" stroke-linecap="round"/>' +
     '<path d="M10 78 A66 66 0 0 1 140 78" fill="none" stroke="' + arcColor + '" stroke-width="12" stroke-linecap="round" stroke-dasharray="208" stroke-dashoffset="' + (208 - 208 * scan.score / 100) + '" style="transition:stroke-dashoffset 1s var(--ease)"/>' +
-    '<text x="10" y="90" fill="rgba(242,239,233,.45)" font-size="8" font-family="JetBrains Mono">0</text>' +
-    '<text x="71" y="16" fill="rgba(242,239,233,.45)" font-size="8" font-family="JetBrains Mono">50</text>' +
-    '<text x="128" y="90" fill="rgba(242,239,233,.45)" font-size="8" font-family="JetBrains Mono">100</text></svg>' +
+    '<text x="10" y="90" fill="rgba(242,239,233,.85)" font-size="10.5" font-weight="700" font-family="JetBrains Mono">0</text>' +
+    '<text x="71" y="16" fill="rgba(242,239,233,.85)" font-size="10.5" font-weight="700" font-family="JetBrains Mono">50</text>' +
+    '<text x="128" y="90" fill="rgba(242,239,233,.85)" font-size="10.5" font-weight="700" font-family="JetBrains Mono">100</text></svg>' +
     '<div><div class="score-num" style="color:' + arcColor + '">' + scan.score + '</div><div class="score-lbl">Threat score / 100</div></div>' +
     '<div style="flex:1;font-size:13px;color:var(--mut)">' +
     (scan.signals.length ? 'Evasion signals: <b style="color:var(--amb)">' + esc(scan.signals.join(', ')) + '</b>' : 'No evasion signals detected.') +
@@ -419,7 +419,7 @@ function runScan(){
         var pct = Math.round(m.semScores[k] * 100);
         return '<div class="ev-line">semantics.' + k + ' similarity ' + pct + '% (threshold ' + Math.round(r.semantics[k].threshold * 100) + '%)<div class="sem-bar"><i style="width:' + pct + '%"></i></div></div>';
       }).join('');
-      return '<div class="match"><div class="match-head"><b>' + esc(r.name) + '</b><span style="display:flex;gap:7px;align-items:center"><span class="cat">' + esc(r.meta.category || '') + '</span><span class="sev ' + sevClass(r.meta.severity) + '">' + esc(r.meta.severity || 'medium') + '</span><span class="act ' + ruleAction(r) + '">' + ruleAction(r) + '</span></span></div>' +
+      return '<div class="match"><div class="match-head"><b>' + esc(prettyName(r.name)) + '</b><span style="display:flex;gap:7px;align-items:center"><span class="cat">' + esc(r.meta.category || '') + '</span><span class="sev ' + sevClass(r.meta.severity) + '">' + esc(r.meta.severity || 'medium') + '</span><span class="act ' + ruleAction(r) + '">' + ruleAction(r) + '</span></span></div>' +
         (r.meta.description ? '<div style="font-size:13px;color:var(--mut);margin-top:5px">' + esc(r.meta.description) + '</div>' : '') +
         '<div class="evidence">' + ev + sem + '</div></div>';
     }).join('') + '</div>';
@@ -506,7 +506,7 @@ function renderLibrary(){
 function renderRuleList(){
   $('ruleList').innerHTML = RULES.map(function(r, i){
     var src = i < RULE_SOURCES.length ? RULE_SOURCES[i] : '(custom rule)';
-    return '<div class="rule-item"><button type="button" aria-expanded="false"><span>' + esc(r.name) + '</span><span style="display:flex;gap:7px;align-items:center"><span class="cat" style="font-family:var(--fm);font-size:10px;color:var(--dim);text-transform:uppercase">' + esc(r.meta.category || '') + '</span><span class="sev ' + sevClass(r.meta.severity) + '">' + esc(r.meta.severity || 'medium') + '</span></span></button>' +
+    return '<div class="rule-item"><button type="button" aria-expanded="false"><span>' + esc(prettyName(r.name)) + '</span><span style="display:flex;gap:7px;align-items:center"><span class="cat" style="font-family:var(--fm);font-size:10px;color:var(--dim);text-transform:uppercase">' + esc(r.meta.category || '') + '</span><span class="sev ' + sevClass(r.meta.severity) + '">' + esc(r.meta.severity || 'medium') + '</span></span></button>' +
       '<div class="rule-src"><pre>' + esc(src) + '</pre></div></div>';
   }).join('');
   Array.prototype.forEach.call(document.querySelectorAll('.rule-item > button'), function(b){
@@ -608,9 +608,16 @@ function renderDashboard(){
     $('dashCats').innerHTML = '<p class="empty-note">Run some scans — category breakdown will appear here.</p>';
   } else {
     var max = cats[catKeys[0]];
+    var ruleCounts = {};
+    h.forEach(function(x){ x.rules.forEach(function(r){ ruleCounts[r] = (ruleCounts[r] || 0) + 1; }); });
+    var topRule = Object.keys(ruleCounts).sort(function(a,b){ return ruleCounts[b] - ruleCounts[a]; })[0];
+    var avgScore = h.length ? Math.round(h.reduce(function(a,x){ return a + x.score; }, 0) / h.length) : 0;
     $('dashCats').innerHTML = '<p class="empty-note" style="margin-bottom:12px;font-size:12px">One prompt can match several rules, so category counts can exceed prompts scanned.</p>' + catKeys.map(function(c){
       return '<div class="cat-row"><div class="cl"><span>' + esc(c) + '</span><span>' + cats[c] + '</span></div><div class="cat-bar"><i style="width:' + Math.round(cats[c] / max * 100) + '%"></i></div></div>';
-    }).join('');
+    }).join('') +
+    '<div style="border-top:1px solid var(--line2);margin-top:16px;padding-top:14px;display:flex;gap:26px;flex-wrap:wrap">' +
+    '<div><div style="font-family:var(--fd);font-weight:800;font-size:19px;text-transform:uppercase">' + esc(prettyName(topRule || '—')) + '</div><div class="score-lbl">Most matched rule</div></div>' +
+    '<div><div style="font-family:var(--fd);font-weight:800;font-size:19px">' + avgScore + '</div><div class="score-lbl">Avg threat score</div></div></div>';
   }
   if (!h.length){
     $('dashHistory').innerHTML = '<p class="empty-note">No scans yet.</p>';
@@ -696,5 +703,5 @@ document.addEventListener('DOMContentLoaded', function(){
     localStorage.removeItem('sentinel_history');
     renderDashboard();
   });
-  runScan();
+  runScan(true);
 });
