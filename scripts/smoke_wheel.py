@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def get_version() -> str:
-    version_text = (ROOT / "sentinelai. / "_version.py").read_text(encoding="utf-8")
+    version_text = (ROOT / "sentinelai" / "_version.py").read_text(encoding="utf-8")
     match = re.search(r'__version__ = ["\']([^"\']+)["\']', version_text)
     if not match:
         raise RuntimeError("Unable to determine package version")
@@ -59,7 +59,7 @@ def main() -> None:
             assert metadata.version("sentinelai.hunting") == expected_version
             assert sentinelai.__version__ == expected_version
 
-            spec = util.find_spec("sentinelai.)
+            spec = util.find_spec("sentinelai")
             assert spec and spec.origin, "sentinelai.package is not importable as an installed artifact"
             package_dir = Path(spec.origin).resolve().parent
             try:
@@ -76,9 +76,9 @@ def main() -> None:
                 console_scripts = entry_points.get("console_scripts", [])
 
             assert any(
-                entry.name == "sentinelai.un" and entry.value == "sentinelai.sentinelai.un:main"
+                entry.name == "sentinelrun" and entry.value == "sentinelai.sentinelrun:main"
                 for entry in console_scripts
-            ), "sentinelai.un console script metadata is missing"
+            ), "sentinelrun console script metadata is missing"
 
             package_requires = metadata.requires("sentinelai.hunting") or []
             runtime_requires = [
@@ -143,7 +143,7 @@ def main() -> None:
         )
 
         help_result = run(
-            [str(python), "-m", "sentinelai.sentinelai.un", "--help"],
+            [str(python), "-m", "sentinelai.sentinelrun", "--help"],
             cwd=tmp_path,
             env=env,
             capture_output=True,
@@ -155,7 +155,7 @@ def main() -> None:
             [
                 str(python),
                 "-m",
-                "sentinelai.sentinelai.un",
+                "sentinelai.sentinelrun",
                 "--rule",
                 str(rule_file),
                 "--prompt",

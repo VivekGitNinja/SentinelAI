@@ -37,7 +37,7 @@ class SentinelScanner:
         Args:
             rules: List of SentinelRule objects to check against (optional)
             llm_type: Optional LLM provider for rules that require LLM evaluation.
-                      Supported values match sentinelai.un: openai, anthropic, azure,
+                      Supported values match sentinelrun: openai, anthropic, azure,
                       ollama, groq, and openrouter.
             llm_model: Optional model/deployment override for the selected provider.
             llm_evaluator: Optional pre-built evaluator to reuse for all LLM rules.

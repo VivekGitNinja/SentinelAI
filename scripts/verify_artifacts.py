@@ -61,7 +61,7 @@ REQUIRED_PROJECT_URL_LABELS = {
 
 
 def get_version() -> str:
-    version_text = (ROOT / "sentinelai. / "_version.py").read_text(encoding="utf-8")
+    version_text = (ROOT / "sentinelai" / "_version.py").read_text(encoding="utf-8")
     match = re.search(r'__version__ = ["\']([^"\']+)["\']', version_text)
     if not match:
         raise RuntimeError("Unable to determine package version")

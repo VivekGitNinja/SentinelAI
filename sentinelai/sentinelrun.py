@@ -521,7 +521,7 @@ def print_prompts_summary(results: List[Dict[str, Any]], prompts: List[str]):
 
 
 def main():
-    """Main entry point for the sentinelai.un tool."""
+    """Main entry point for the sentinelrun tool."""
     parser = argparse.ArgumentParser(
         description="SentinelAI Rule Runner - Check prompts against SentinelAI rules"
     )

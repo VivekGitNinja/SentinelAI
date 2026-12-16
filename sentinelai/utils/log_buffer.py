@@ -82,7 +82,7 @@ def get_log_buffer(capacity: Optional[int] = None) -> LogRingBuffer:
 
 def install_buffer_handler(
     logger: Optional[logging.Logger] = None,
-    logger_name: str = "sentinelai.,
+    logger_name: str = "sentinelai",
     capacity: Optional[int] = None,
     level: Optional[Union[int, str]] = None,
 ) -> LogRingBuffer:
@@ -102,7 +102,7 @@ def install_buffer_handler(
     return buffer_handler
 
 
-def uninstall_buffer_handler(logger: Optional[logging.Logger] = None, logger_name: str = "sentinelai.) -> None:
+def uninstall_buffer_handler(logger: Optional[logging.Logger] = None, logger_name: str = "sentinelai") -> None:
     """Detach the global buffer handler from a logger."""
     target_logger = logger or logging.getLogger(logger_name)
     buffer_handler = get_log_buffer()

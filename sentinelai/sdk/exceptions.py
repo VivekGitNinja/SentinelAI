@@ -15,7 +15,7 @@ class SentinelSDKError(Exception):
     pass
 
 
-class SentinelBlockedError(NovaSDKError):
+class SentinelBlockedError(SentinelSDKError):
     """
     Raised when a request is blocked by policy.
 
@@ -37,16 +37,16 @@ class SentinelBlockedError(NovaSDKError):
         return "Request blocked by SentinelAI policy"
 
 
-class SentinelConfigError(NovaSDKError):
+class SentinelConfigError(SentinelSDKError):
     """Raised for configuration errors."""
     pass
 
 
-class SentinelRedactionError(NovaSDKError):
+class SentinelRedactionError(SentinelSDKError):
     """Raised when redaction fails."""
     pass
 
 
-class SentinelParseError(NovaSDKError):
+class SentinelParseError(SentinelSDKError):
     """Raised when rule parsing fails."""
     pass

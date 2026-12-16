@@ -6,6 +6,12 @@
 pip install sentinelai-hunting
 ```
 
+For the semantic similarity layer (sentence-transformers embeddings), install the optional extra:
+
+```bash
+pip install "sentinelai.hunting[semantic]"
+```
+
 This installs SentinelAI with the core engine:
 - Keyword pattern matching (exact text, case-sensitive/insensitive)
 - Regex pattern matching with full regex support

@@ -215,7 +215,7 @@ def create_presentation():
         ("Evaluators", "Keywords, Semantics, LLM", Inches(5), Inches(2)),
         ("SDK", "Python API, Decorators, Policy", Inches(9), Inches(2)),
         ("Rules", "YARA-style .nov files", Inches(1), Inches(4)),
-        ("CLI", "sentinelai.un command-line tool", Inches(5), Inches(4)),
+        ("CLI", "sentinelrun command-line tool", Inches(5), Inches(4)),
         ("Web UI", "Flask-based interface", Inches(9), Inches(4))
     ]
     
@@ -567,7 +567,7 @@ def create_presentation():
     # Demo info
     demo_info = [
         ("🌐 Web Interface", "http://localhost:5000", "Beautiful web UI for scanning prompts"),
-        ("💻 Command Line", "sentinelai.un --rule rules.nov --prompt \"test\"", "CLI tool for batch scanning"),
+        ("💻 Command Line", "sentinelrun --rule rules.nov --prompt \"test\"", "CLI tool for batch scanning"),
         ("🐍 Python SDK", "from sentinelai import Sentinel", "Integrate into your applications"),
         ("📦 Installation", "pip install sentinelai.hunting", "One-command installation")
     ]
@@ -702,7 +702,7 @@ def create_presentation():
     p.alignment = PP_ALIGN.CENTER
     
     p = tf.add_paragraph()
-    p.text = "Web: sentinelai.unting.ai"
+    p.text = "Web: sentinelrunting.ai"
     p.font.size = Pt(16)
     p.font.color.rgb = GRAY
     p.alignment = PP_ALIGN.CENTER

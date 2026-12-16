@@ -42,8 +42,8 @@ class Sentinel:
 
     Example:
         # First clone the rules: git clone https://github.com/Nova-Hunting/nova-rules
-        sentinelai.= Sentinel(
-            rules_path="sentinelai.rules/",  # Path to cloned sentinelai.rules repository
+        sentinelai = Sentinel(
+            rules_path="sentinelai-rules/",  # Path to cloned sentinelai.rules repository
             policy={
                 "PI": {"action": "block", "severity": "critical"},
                 "PII": {"action": "redact"},

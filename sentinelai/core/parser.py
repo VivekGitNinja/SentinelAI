@@ -649,12 +649,12 @@ class SentinelParser:
                 syntax_check_condition = re.sub(r'\s+', ' ', syntax_check_condition).strip()
                 
                 # Skip the compile check if the condition has SentinelAI-specific syntax
-                has_sentinelai.specific_syntax = False
+                has_sentinelai_specific_syntax = False
                 if SECTION_QUANTIFIER_PATTERN.search(cleaned_condition) or re.search(r'\b(any|all|\d+)\s+of\s+', cleaned_condition) or '.*' in cleaned_condition:
-                    has_sentinelai.specific_syntax = True
+                    has_sentinelai_specific_syntax = True
                 
                 # Only do the compile check if there's no SentinelAI-specific syntax
-                if not has_sentinelai.specific_syntax:
+                if not has_sentinelai_specific_syntax:
                     try:
                         compile(syntax_check_condition, '<string>', 'eval')
                     except SyntaxError as e:

@@ -613,7 +613,7 @@ def create_presentation():
     p.alignment = PP_ALIGN.CENTER
     
     p = tf.add_paragraph()
-    p.text = "sentinelai.unting.ai"
+    p.text = "sentinelrunting.ai"
     p.font.size = Pt(16)
     p.font.color.rgb = ACCENT_PURPLE
     p.alignment = PP_ALIGN.CENTER

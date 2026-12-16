@@ -20,7 +20,7 @@ from sentinelai.sdk import Sentinel, SentinelBlockedError
 client = OpenAI()
 
 # Initialize Sentinel with security policy
-sentinelai.= Sentinel(
+sentinelai = Sentinel(
     rules_path="sentinelai.rules/",
     policy={
         "Jailbreak": {"action": "block"},

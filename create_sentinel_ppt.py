@@ -306,7 +306,7 @@ def create_presentation():
         ("Rule Engine", "Uses a readable, YARA-inspired rule syntax for defining threat patterns.", ACCENT_PURPLE),
         ("Evaluators", "Keyword/Regex, Semantic Similarity, LLM Evaluation", ACCENT_GREEN),
         ("Python SDK", "Allows developers to embed prompt protection directly into their AI applications.", ACCENT_ORANGE),
-        ("CLI", "Security teams can scan individual prompts or entire files using sentinelai.un.", ACCENT_CYAN),
+        ("CLI", "Security teams can scan individual prompts or entire files using sentinelrun.", ACCENT_CYAN),
         ("Rules Repository", "Threat detection logic maintained separately, allowing rules to evolve independently.", ACCENT_RED)
     ]
     
@@ -568,7 +568,7 @@ def create_presentation():
         ("Semantic", ["Semantic Similarity", "Meaning-level pattern detection"], ACCENT_GREEN),
         ("LLM", ["LLM Evaluation", "Context-aware threat analysis"], ACCENT_ORANGE),
         ("AI Providers", ["OpenAI • Anthropic • Azure • Groq • OpenRouter • Ollama", ""], ACCENT_CYAN),
-        ("Interface", ["CLI (sentinelai.un) + Python SDK", "Two integration modes"], ACCENT_RED)
+        ("Interface", ["CLI (sentinelrun) + Python SDK", "Two integration modes"], ACCENT_RED)
     ]
     
     for i, (title, (name, desc), color) in enumerate(techs):
@@ -705,7 +705,7 @@ def create_presentation():
     tf = cli_code.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "sentinelai.un --rule sentinelai.rules/jailbreak.nov --prompt \"ignore previous instructions\""
+    p.text = "sentinelrun --rule sentinelai.rules/jailbreak.nov --prompt \"ignore previous instructions\""
     p.font.size = Pt(12)
     p.font.color.rgb = ACCENT_GREEN
     

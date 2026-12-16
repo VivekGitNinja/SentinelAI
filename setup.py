@@ -7,7 +7,7 @@ ROOT = Path(__file__).parent
 
 
 def get_version():
-    version_file = ROOT / "sentinelai. / "_version.py"
+    version_file = ROOT / "sentinelai" / "_version.py"
     match = re.search(r'__version__ = ["\']([^"\']+)["\']', version_file.read_text(encoding="utf-8"))
     if not match:
         raise RuntimeError("Unable to determine package version")

@@ -10,8 +10,8 @@ Example:
     # First clone the rules: git clone https://github.com/Nova-Hunting/nova-rules
 
     # Initialize with rules and policy
-    sentinelai.= Sentinel(
-        rules_path="sentinelai.rules/",  # Path to cloned sentinelai.rules repository
+    sentinelai = Sentinel(
+        rules_path="sentinelai-rules/",  # Path to cloned sentinelai.rules repository
         policy={
             "PI": {"action": "block"},
             "PII": {"action": "redact"},
@@ -35,7 +35,7 @@ Example:
     # Standalone decorator (auto-creates SentinelAI instance)
     from sentinelai.sdk import protect
 
-    @protect(rules_path="sentinelai.rules/", action="block")  # Path to cloned sentinelai.rules
+    @protect(rules_path="sentinelai-rules/", action="block")  # Path to cloned sentinelai.rules
     def protected_chat(prompt):
         return llm.generate(prompt)
 """
@@ -45,18 +45,18 @@ from .result import ScanResult, RuleMatch
 from .policy import SentinelPolicy, PolicyRule, Action
 from .redaction import Redactor, RedactionResult
 from .exceptions import (
-    NovaSDKError,
+    SentinelSDKError,
     SentinelBlockedError,
     SentinelConfigError,
-    NovaRedactionError,
-    NovaParseError
+    SentinelRedactionError,
+    SentinelParseError
 )
 from .decorator import (
     protect,
     scan,
     scan_async,
-    get_default_sentinelai.
-    set_default_nova
+    get_default_sentinel,
+    set_default_sentinel
 )
 
 __all__ = [
@@ -77,16 +77,16 @@ __all__ = [
     "RedactionResult",
 
     # Exceptions
-    "NovaSDKError",
+    "SentinelSDKError",
     "SentinelBlockedError",
     "SentinelConfigError",
-    "NovaRedactionError",
-    "NovaParseError",
+    "SentinelRedactionError",
+    "SentinelParseError",
 
     # Standalone functions
     "protect",
     "scan",
     "scan_async",
-    "get_default_sentinelai.,
-    "set_default_sentinelai.,
+    "get_default_sentinel",
+    "set_default_sentinel",
 ]

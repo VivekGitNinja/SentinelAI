@@ -27,7 +27,7 @@ from sentinelai.sdk import Sentinel, Action, SentinelBlockedError
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 # Initialize Sentinel with security policies
-sentinelai.= Sentinel(
+sentinelai = Sentinel(
     rules_path="sentinelai.rules/",
     policy={
         # Block prompt injections and jailbreaks

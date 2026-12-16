@@ -3,7 +3,7 @@ from pathlib import Path
 
 
 SOURCE_ROOTS = [
-    Path("sentinelai.),
+    Path("sentinelai"),
     Path("scripts"),
 ]
 

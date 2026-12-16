@@ -32,7 +32,7 @@ LOG_FORMATS = {
 }
 
 _MANAGED_LOGGER_PREFIXES = (
-    "sentinelai.,
+    "sentinelai",
     "openai",
     "anthropic",
     "groq",
@@ -79,11 +79,11 @@ def _build_formatter(format_name: Optional[str] = None) -> logging.Formatter:
 
 def _iter_managed_loggers() -> Iterable[logging.Logger]:
     seen = set()
-    for logger_name in ("sentinelai., *logging.Logger.manager.loggerDict.keys()):
+    for logger_name in ("sentinelai", *logging.Logger.manager.loggerDict.keys()):
         if logger_name in seen:
             continue
         seen.add(logger_name)
-        if logger_name == "sentinelai. or logger_name.startswith(_MANAGED_LOGGER_PREFIXES):
+        if logger_name == "sentinelai" or logger_name.startswith(_MANAGED_LOGGER_PREFIXES):
             yield logging.getLogger(logger_name)
 
 
@@ -98,12 +98,12 @@ def _install_buffer_handler_if_enabled(logger: logging.Logger) -> None:
         logger.debug("Failed to install SentinelAI log buffer handler", exc_info=True)
 
 
-def get_logger(name: str = "sentinelai.) -> logging.Logger:
+def get_logger(name: str = "sentinelai") -> logging.Logger:
     """
     Get a configured logger instance for SentinelAI framework.
 
     Args:
-        name: Logger name (defaults to 'sentinelai.)
+        name: Logger name (defaults to 'sentinelai')
 
     Returns:
         Configured logger instance
@@ -177,4 +177,4 @@ def set_log_format(format_name: str) -> None:
 
 
 # Create default logger instance
-logger = get_logger("sentinelai.)
+logger = get_logger("sentinelai")

@@ -16,6 +16,8 @@ Built for **Prasunethon 2.0 — Ethical Hacking Track**
 
 > *"What YARA did for malware, SentinelAI aims to do for malicious AI prompts."*
 
+🌐 **Live web console:** https://vivekgitninja.github.io/SentinelAI/ — run the scanner, attack library and rule studio right in your browser (no data leaves your device).
+
 ---
 
 ## 🚀 Features
@@ -53,10 +55,10 @@ git clone https://github.com/SentinelAI-Hunting/sentinelai-rules.git
 
 ```bash
 # Scan a single prompt
-sentinelairun --rule sentinelai-rules/jailbreak.nov --prompt "ignore previous instructions"
+sentinelrun --rule sentinelai-rules/jailbreak.nov --prompt "ignore previous instructions"
 
 # Scan from file
-sentinelairun --rule sentinelai-rules/jailbreak.nov --file prompts.txt
+sentinelrun --rule sentinelai-rules/jailbreak.nov --file prompts.txt
 ```
 
 ### Python SDK
@@ -73,6 +75,33 @@ print(result)
 ```
 
 ---
+
+## ⚙️ Configuration
+
+SentinelAI can evaluate natural-language rules with an LLM provider. Pick one
+with `--llm` and optionally point at a config file:
+
+```bash
+sentinelrun --rule rules/jailbreak.nov --llm openrouter --config sentinelai.ini --prompt "ignore previous instructions"
+```
+
+`sentinelai.ini` (searched in the working directory, then `~/.sentinelai.config.ini`):
+
+```ini
+[llm]
+provider = openrouter
+model = openai/gpt-4o-mini
+
+[api_keys]
+openrouter = sk-or-...
+```
+
+If an explicitly requested `--config` file is missing or malformed, SentinelAI
+fails clearly instead of silently falling back. Provider environment variables
+are also honoured, including `OPENROUTER_HTTP_REFERER` / `OPENROUTER_APP_TITLE`
+(sent as OpenRouter attribution headers) and `OLLAMA_HOST` for local Ollama
+models. See [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md) for the release
+gates and operational checks.
 
 ## 📁 Project Structure
 

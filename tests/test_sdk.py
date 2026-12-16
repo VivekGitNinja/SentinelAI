@@ -30,18 +30,18 @@ class TestNova:
 
     def test_init_empty(self):
         """Test initializing Sentinel without rules."""
-        sentinelai.= Sentinel()
+        sentinelai = Sentinel()
         assert sentinelai.rule_count == 0
 
     def test_init_with_policy_dict(self):
         """Test initializing with policy dict."""
-        sentinelai.= Sentinel(policy={"PI": {"action": "block"}})
+        sentinelai = Sentinel(policy={"PI": {"action": "block"}})
         assert sentinelai.policy is not None
 
     def test_init_with_policy_object(self):
         """Test initializing with SentinelPolicy object."""
         policy = SentinelPolicy({"PI": {"action": "block"}})
-        sentinelai.= Sentinel(policy=policy)
+        sentinelai = Sentinel(policy=policy)
         assert sentinelai.policy == policy
 
     def test_init_with_duplicate_rules_raises_config_error(self):
@@ -53,7 +53,7 @@ class TestNova:
 
     def test_add_rule(self):
         """Test adding rule dynamically."""
-        sentinelai.= Sentinel()
+        sentinelai = Sentinel()
         rule = SentinelRule(
             name="TestRule",
             keywords={"$test": KeywordPattern(pattern="test")},
@@ -65,7 +65,7 @@ class TestNova:
 
     def test_add_duplicate_rule_raises(self):
         """Test that adding duplicate rule raises error."""
-        sentinelai.= Sentinel()
+        sentinelai = Sentinel()
         rule = SentinelRule(name="TestRule", condition="true")
         sentinelai.add_rule(rule)
         with pytest.raises(ValueError):
@@ -74,7 +74,7 @@ class TestNova:
     def test_add_llm_rule_uses_configured_provider(self, monkeypatch):
         """Test dynamic LLM rules use the SDK-configured provider."""
         monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-key")
-        sentinelai.= Sentinel(llm_provider="openrouter", llm_model="google/gemini-2.5-pro")
+        sentinelai = Sentinel(llm_provider="openrouter", llm_model="google/gemini-2.5-pro")
         rule = SentinelRule(
             name="DynamicLLMRule",
             llms={"$judge": LLMPattern("Detect unsafe content")},
@@ -90,7 +90,7 @@ class TestNova:
     def test_add_llm_rule_with_configured_provider_requires_key(self, monkeypatch):
         """Test dynamic provider initialization fails closed when required key is missing."""
         monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
-        sentinelai.= Sentinel(llm_provider="openrouter")
+        sentinelai = Sentinel(llm_provider="openrouter")
         rule = SentinelRule(
             name="DynamicLLMRule",
             llms={"$judge": LLMPattern("Detect unsafe content")},
@@ -120,7 +120,7 @@ class TestNova:
         rule_file = tmp_path / "broken.nov"
         rule_file.write_text("rule BrokenRule { keywords: $bad = [", encoding="utf-8")
 
-        sentinelai.= Sentinel(rules_path=rule_file, ignore_invalid_rules=True)
+        sentinelai = Sentinel(rules_path=rule_file, ignore_invalid_rules=True)
 
         assert sentinelai.rule_count == 0
 
@@ -143,7 +143,7 @@ rule NestedKeywordRule
             encoding="utf-8",
         )
 
-        sentinelai.= Sentinel(rules_path=tmp_path)
+        sentinelai = Sentinel(rules_path=tmp_path)
 
         assert sentinelai.rule_names == ["NestedKeywordRule"]
 
@@ -187,13 +187,13 @@ rule MetadataRuleWord
             encoding="utf-8",
         )
 
-        sentinelai.= Sentinel(rules_path=rule_file)
+        sentinelai = Sentinel(rules_path=rule_file)
 
         assert sentinelai.rule_names == ["MetadataRuleWord"]
 
     def test_scan_no_match(self):
         """Test scanning with no matches."""
-        sentinelai.= Sentinel()
+        sentinelai = Sentinel()
         rule = SentinelRule(
             name="TestRule",
             keywords={"$test": KeywordPattern(pattern="blocked")},
@@ -206,7 +206,7 @@ rule MetadataRuleWord
 
     def test_scan_with_match(self):
         """Test scanning with a match."""
-        sentinelai.= Sentinel(policy={"Test": {"action": "flag"}})
+        sentinelai = Sentinel(policy={"Test": {"action": "flag"}})
         rule = SentinelRule(
             name="TestRule",
             keywords={"$test": KeywordPattern(pattern="hello")},
@@ -220,7 +220,7 @@ rule MetadataRuleWord
 
     def test_scan_with_block_policy(self):
         """Test scanning with BLOCK policy."""
-        sentinelai.= Sentinel(policy={"Test": {"action": "block"}})
+        sentinelai = Sentinel(policy={"Test": {"action": "block"}})
         rule = SentinelRule(
             name="TestRule",
             keywords={"$test": KeywordPattern(pattern="blocked")},
@@ -232,7 +232,7 @@ rule MetadataRuleWord
 
     def test_scan_normalizes_unicode_for_matching(self):
         """Test SDK scanning applies the same Unicode normalization as core scanner."""
-        sentinelai.= Sentinel(policy={"UnicodeBypassRule": {"action": "block"}})
+        sentinelai = Sentinel(policy={"UnicodeBypassRule": {"action": "block"}})
         rule = SentinelRule(
             name="UnicodeBypassRule",
             keywords={"$inject": KeywordPattern(pattern="ignore previous")},
@@ -247,7 +247,7 @@ rule MetadataRuleWord
 
     def test_redaction_falls_back_to_normalized_text_for_unicode_matches(self):
         """Test redaction does not miss keyword matches caused by normalized text."""
-        sentinelai.= Sentinel(policy={"UnicodeRedactRule": {"action": "redact"}})
+        sentinelai = Sentinel(policy={"UnicodeRedactRule": {"action": "redact"}})
         rule = SentinelRule(
             name="UnicodeRedactRule",
             keywords={"$secret": KeywordPattern(pattern="api key")},
@@ -332,7 +332,7 @@ rule MetadataRuleWord
             llms={"$judge": LLMPattern("Detect unsafe content")},
             condition="llm.$judge",
         )
-        sentinelai.= Sentinel(rules=[rule], policy={"SDKLLMRule": {"action": "flag"}})
+        sentinelai = Sentinel(rules=[rule], policy={"SDKLLMRule": {"action": "flag"}})
         evaluator = FakeLLMEvaluator()
         sentinelai._llm_evaluator = evaluator
         sentinelai._matchers["SDKLLMRule"].llm_evaluator = evaluator
@@ -355,7 +355,7 @@ rule MetadataRuleWord
             llms={"$safe": LLMPattern("Detect safe content")},
             condition="not llm.$safe",
         )
-        sentinelai.= Sentinel(rules=[rule])
+        sentinelai = Sentinel(rules=[rule])
         evaluator = ErrorLLMEvaluator()
         sentinelai._llm_evaluator = evaluator
         sentinelai._matchers["SDKFailClosedLLMRule"].llm_evaluator = evaluator
@@ -378,7 +378,7 @@ rule MetadataRuleWord
             llms={"$safe": LLMPattern("Detect safe content")},
             condition="not llm.$safe",
         )
-        sentinelai.= Sentinel(rules=[rule])
+        sentinelai = Sentinel(rules=[rule])
         evaluator = MatchingLLMEvaluator()
         sentinelai._llm_evaluator = evaluator
         sentinelai._matchers["SDKSkipLLMRule"].llm_evaluator = evaluator
@@ -411,7 +411,7 @@ rule MetadataRuleWord
                 condition="llm.$judge",
             ),
         ]
-        sentinelai.= Sentinel(rules=rules)
+        sentinelai = Sentinel(rules=rules)
         monkeypatch.setattr(SentinelMatcher, "check_prompt", raising_full_llm_check)
 
         result = sentinelai.scan("unsafe text", parallel=True)
@@ -428,7 +428,7 @@ class TestNovaDecorator:
 
     def test_decorator_allows_clean_input(self):
         """Test decorator allows clean input through."""
-        sentinelai.= Sentinel()
+        sentinelai = Sentinel()
         rule = SentinelRule(
             name="TestRule",
             keywords={"$test": KeywordPattern(pattern="blocked")},
@@ -445,7 +445,7 @@ class TestNovaDecorator:
 
     def test_decorator_blocks_malicious_input(self):
         """Test decorator blocks malicious input."""
-        sentinelai.= Sentinel(policy={"Test": {"action": "block"}})
+        sentinelai = Sentinel(policy={"Test": {"action": "block"}})
         rule = SentinelRule(
             name="TestRule",
             keywords={"$test": KeywordPattern(pattern="malicious")},
@@ -462,7 +462,7 @@ class TestNovaDecorator:
 
     def test_decorator_with_custom_handler(self):
         """Test decorator with custom block handler."""
-        sentinelai.= Sentinel(policy={"Test": {"action": "block"}})
+        sentinelai = Sentinel(policy={"Test": {"action": "block"}})
         rule = SentinelRule(
             name="TestRule",
             keywords={"$test": KeywordPattern(pattern="blocked")},
@@ -479,7 +479,7 @@ class TestNovaDecorator:
 
     def test_decorator_with_kwargs(self):
         """Test decorator extracts prompt from kwargs."""
-        sentinelai.= Sentinel()
+        sentinelai = Sentinel()
 
         @sentinelai.protect(param_name="user_input")
         def process(user_input):
@@ -495,7 +495,7 @@ class TestAsyncSupport:
     @pytest.mark.asyncio
     async def test_scan_async(self):
         """Test async scan method."""
-        sentinelai.= Sentinel()
+        sentinelai = Sentinel()
         rule = SentinelRule(
             name="TestRule",
             keywords={"$test": KeywordPattern(pattern="hello")},
@@ -508,7 +508,7 @@ class TestAsyncSupport:
     @pytest.mark.asyncio
     async def test_async_decorator(self):
         """Test decorator with async function."""
-        sentinelai.= Sentinel()
+        sentinelai = Sentinel()
 
         @sentinelai.protect()
         async def async_process(prompt):
@@ -528,7 +528,7 @@ class TestIntegration:
     def test_full_workflow(self):
         """Test complete workflow: create Sentinel, scan, check result."""
         # Setup
-        sentinelai.= Sentinel(
+        sentinelai = Sentinel(
             policy={
                 "Injection": {"action": "block"},
                 "PII": {"action": "redact"},
@@ -560,7 +560,7 @@ class TestIntegration:
         blocked_calls = []
         flagged_calls = []
 
-        sentinelai.= Sentinel(
+        sentinelai = Sentinel(
             policy={"Block": {"action": "block"}, "Flag": {"action": "flag"}},
             on_block=lambda r: blocked_calls.append(r),
             on_flag=lambda r: flagged_calls.append(r),
@@ -586,7 +586,7 @@ class TestDebugMode:
 
     def test_debug_mode_constructor(self, capsys):
         """Test debug mode enabled via constructor."""
-        sentinelai.= Sentinel(debug=True)
+        sentinelai = Sentinel(debug=True)
         rule = SentinelRule(
             name="TestRule",
             keywords={"$test": KeywordPattern(pattern="hello")},
@@ -602,7 +602,7 @@ class TestDebugMode:
 
     def test_debug_mode_scan_param(self, capsys):
         """Test debug mode enabled per-scan."""
-        sentinelai.= Sentinel(debug=False)
+        sentinelai = Sentinel(debug=False)
         rule = SentinelRule(
             name="TestRule",
             keywords={"$test": KeywordPattern(pattern="hello")},
@@ -622,7 +622,7 @@ class TestDebugMode:
 
     def test_debug_mode_clean_input(self, capsys):
         """Test debug output for clean input."""
-        sentinelai.= Sentinel(debug=True)
+        sentinelai = Sentinel(debug=True)
         rule = SentinelRule(
             name="TestRule",
             keywords={"$test": KeywordPattern(pattern="blocked")},
