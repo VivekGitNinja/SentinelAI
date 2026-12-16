@@ -596,6 +596,11 @@ function saveScanHistory(scan){
 }
 function renderDashboard(){
   var h = getHistory();
+  var actCounts = { allow: 0, flag: 0, redact: 0, block: 0 };
+  h.forEach(function(x){ if (actCounts[x.action] !== undefined) actCounts[x.action]++; });
+  $('dashActions').innerHTML = ['allow','flag','redact','block'].map(function(a){
+    return '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0"><span class="act ' + a + '">' + a + '</span><b style="font-family:var(--fd);font-size:17px">' + actCounts[a] + '</b></div>';
+  }).join('');
   $('dashTotal').textContent = h.length;
   var blocked = h.filter(function(x){ return x.action === 'block'; }).length;
   $('dashBlocked').textContent = blocked;
