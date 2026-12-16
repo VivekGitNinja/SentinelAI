@@ -481,9 +481,11 @@ function applyEvasion(kind){
 /* ================= library ================= */
 function renderLibrary(){
   $('libGrid').innerHTML = LIBRARY.map(function(item, i){
-    return '<button type="button" class="panel lib-card rv' + (item.cat === 'benign' ? ' benign' : '') + '" data-lib="' + i + '">' +
-      '<span class="top"><h3>' + esc(item.name) + '</h3><span class="sev ' + sevClass(item.sev) + '">' + item.sev + '</span></span>' +
-      '<p>' + esc(item.prompt) + '</p><span class="cat">' + esc(item.cat) + ' · click to scan</span></button>';
+    var num = (i + 1 < 10 ? '0' : '') + (i + 1);
+    return '<button type="button" class="lib-card rv' + (item.cat === 'benign' ? ' benign' : '') + '" data-lib="' + i + '">' +
+      '<span class="num">' + num + '</span>' +
+      '<span><h3>' + esc(item.name) + '</h3><p>' + esc(item.prompt) + '</p><span class="cat">' + esc(item.cat) + ' · click to scan</span></span>' +
+      '<span style="display:flex;flex-direction:column;align-items:flex-end;gap:10px"><span class="sev ' + sevClass(item.sev) + '">' + item.sev + '</span><span class="arrow">→</span></span></button>';
   }).join('');
   Array.prototype.forEach.call(document.querySelectorAll('[data-lib]'), function(b){
     b.addEventListener('click', function(){
