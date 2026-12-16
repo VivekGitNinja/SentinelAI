@@ -25,8 +25,8 @@
   :focus-visible{outline:2px solid var(--grn);outline-offset:2px}
   .wrap{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4.5vw,56px)}
   .kicker{font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--grn)}
-  h2{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:clamp(32px,5vw,64px);letter-spacing:-.01em;line-height:.98;margin-top:16px}
-  h2 em{font-family:var(--fs);font-style:italic;text-transform:none;font-weight:400;color:var(--grn);letter-spacing:0}
+  h2{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:clamp(32px,5vw,64px);letter-spacing:.008em;word-spacing:.07em;line-height:1.04;margin-top:16px}
+  h2 em{font-family:var(--fs);font-style:italic;text-transform:none;font-weight:400;color:var(--grn);letter-spacing:0;margin-left:.1em}
   .sub{color:var(--bone70);font-size:17px;max-width:660px;margin-top:16px;line-height:1.65}
   .section{padding:clamp(80px,12vh,140px) 0}
   section[id]{scroll-margin-top:84px}
@@ -63,9 +63,9 @@
   .hud-row .live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--grn);margin-right:7px;animation:pulse 1.8s infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
   .hero-in{position:relative;z-index:2;padding-top:150px}
-  .hero h1{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:clamp(56px,11.5vw,168px);line-height:.9;letter-spacing:-.015em;margin-top:18px}
-  .hero h1 .thin{display:block;font-family:var(--fs);font-style:italic;text-transform:none;font-weight:400;font-size:clamp(30px,4.6vw,64px);color:var(--grn);letter-spacing:0;margin-top:6px}
-  .hero-lead{color:var(--bone70);font-size:clamp(16px,1.8vw,19px);line-height:1.65;max-width:600px;margin-top:24px}
+  .hero h1{font-family:var(--fd);font-weight:900;text-transform:uppercase;font-size:clamp(56px,11.5vw,168px);line-height:.94;letter-spacing:.004em;margin-top:18px}
+  .hero h1 .thin{display:block;font-family:var(--fs);font-style:italic;text-transform:none;font-weight:400;font-size:clamp(30px,4.6vw,64px);color:var(--grn);letter-spacing:0;margin-top:16px;line-height:1.15}
+  .hero-lead{color:var(--bone70);font-size:clamp(16px,1.8vw,19px);line-height:1.65;max-width:640px;margin-top:24px;text-wrap:balance}
   .hero-lead b{color:var(--bone)}
   .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
   .hero-stats{display:flex;gap:0;margin-top:44px;border-top:1px solid var(--line);flex-wrap:wrap}
@@ -73,14 +73,19 @@
   .hstat .n{font-family:var(--fd);font-weight:900;font-size:clamp(30px,3.4vw,44px);line-height:1}
   .hstat .n em{font-style:normal;color:var(--grn)}
   .hstat .l{font-family:var(--fm);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--bone45);margin-top:7px}
+  .hero-side{position:absolute;right:clamp(20px,4.5vw,56px);top:31%;z-index:2;width:280px;border:1px solid var(--line);border-radius:14px;background:rgba(10,10,9,.5);backdrop-filter:blur(10px);padding:18px}
+  .hero-side h4{font-family:var(--fm);font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--bone45);margin-bottom:12px}
+  .hero-side .row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--line2);font-size:13px}
+  .hero-side .row b{font-family:var(--fd);font-weight:700;font-size:13.5px}
+  @media (max-width:1180px){.hero-side{display:none}}
   .hero-feed{position:relative;z-index:2;margin-top:40px;border-top:1px solid var(--line);background:rgba(10,10,9,.55);backdrop-filter:blur(10px)}
-  .hero-feed-in{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start;padding:18px clamp(20px,4.5vw,56px);max-width:1360px;margin:0 auto}
+  .hero-feed-in{display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:start;padding:18px clamp(20px,4.5vw,56px);max-width:1360px;margin:0 auto}
   .feed-tag{font-family:var(--fm);font-size:10px;font-weight:700;letter-spacing:.24em;color:var(--ink);background:var(--grn);padding:6px 11px;border-radius:4px;margin-top:3px;white-space:nowrap}
   .feed-body{font-family:var(--fm);font-size:12.5px;line-height:1.8;color:var(--bone70);min-height:66px}
-  .feed-body .p{color:var(--grn)} .feed-body .r{color:var(--red)} .feed-body .a{color:var(--amb)} .feed-body .d{color:var(--bone45)}
+  .feed-body .p{color:var(--grn)} .feed-body .r{color:var(--red)} .feed-body .a{color:var(--amb)} .feed-body .d{color:rgba(242,239,233,.62)}
   .caret{display:inline-block;width:8px;height:14px;background:var(--grn);vertical-align:-2px;animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
-  .credit{position:absolute;right:16px;bottom:118px;z-index:3;font-family:var(--fm);font-size:9.5px;letter-spacing:.08em;color:rgba(242,239,233,.5)}
+  .credit{font-family:var(--fm);font-size:9.5px;letter-spacing:.08em;color:rgba(242,239,233,.55);text-align:right;align-self:end}
 
   /* ---------- marquee ---------- */
   .marquee{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);overflow:hidden;padding:14px 0;background:var(--ink2)}
@@ -115,7 +120,11 @@
   .field-label{font-family:var(--fm);font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--bone45)}
   textarea.input{width:100%;min-height:196px;background:#0B0B0A;border:1px solid var(--line);border-radius:14px;color:var(--bone);font-family:var(--fm);font-size:14px;line-height:1.7;padding:16px;resize:vertical;margin-top:10px}
   textarea.input:focus{border-color:var(--grn);outline:none;box-shadow:0 0 0 3px rgba(52,211,153,.14)}
-  .input-meta{display:flex;justify-content:space-between;font-family:var(--fm);font-size:11px;color:var(--bone45);margin-top:9px}
+  .input-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--fm);font-size:11px;color:var(--bone45);margin-top:9px}
+  .input-meta span{white-space:nowrap}
+  .verdict-legend{margin-top:22px;border-top:1px solid var(--line2);padding-top:16px}
+  .verdict-legend .t{font-family:var(--fm);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--bone45);margin-bottom:10px}
+  .verdict-legend .row{display:flex;gap:12px;align-items:baseline;padding:6px 0;font-size:13px;color:var(--bone70)}
   .scan-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
   .scan-row .btn{min-height:50px}
   .evasion{margin-top:24px;border-top:1px solid var(--line2);padding-top:18px}
@@ -137,7 +146,7 @@
   .match-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
   .match-head b{font-family:var(--fd);font-weight:800;font-size:17px;text-transform:uppercase;letter-spacing:.02em}
   .sev{font-family:var(--fm);font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:4px}
-  .sev.critical{background:rgba(255,90,78,.16);color:var(--red)}
+  .sev.critical{background:rgba(255,90,78,.2);color:#FF9A8F}
   .sev.high{background:rgba(251,146,60,.16);color:#FB923C}
   .sev.medium{background:rgba(245,181,68,.15);color:var(--amb)}
   .sev.low{background:rgba(52,211,153,.13);color:var(--grn)}
@@ -156,17 +165,17 @@
 
   /* ---------- attack library: editorial index ---------- */
   .lib-grid{margin-top:44px;border-top:1px solid var(--line)}
-  .lib-card{display:grid;grid-template-columns:64px 1fr auto;gap:20px;align-items:center;width:100%;padding:22px 8px;border:0;border-bottom:1px solid var(--line2);background:transparent;color:var(--bone);cursor:pointer;text-align:left;font-family:var(--fb);transition:background .25s,padding .25s}
+  .lib-card{display:grid;grid-template-columns:64px 1fr auto;gap:20px;align-items:start;width:100%;padding:22px 8px;border:0;border-bottom:1px solid var(--line2);background:transparent;color:var(--bone);cursor:pointer;text-align:left;font-family:var(--fb);transition:background .25s,padding .25s}
   .lib-card:hover{background:rgba(255,90,78,.05);padding-left:16px}
   .lib-card.benign:hover{background:rgba(52,211,153,.05)}
   .lib-card .num{font-family:var(--fd);font-weight:900;font-size:22px;color:var(--bone25)}
   .lib-card:hover .num{color:var(--red)}
   .lib-card.benign:hover .num{color:var(--grn)}
   .lib-card h3{font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:18px;letter-spacing:.02em}
-  .lib-card p{font-family:var(--fm);font-size:12px;color:var(--bone70);margin-top:6px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:640px}
+  .lib-card p{font-family:var(--fm);font-size:12px;color:var(--bone70);margin-top:6px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:800px}
   .lib-card .cat{font-family:var(--fm);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--bone45);margin-top:7px;display:block}
   .lib-card .top{display:contents}
-  .lib-card .arrow{font-family:var(--fd);font-weight:900;font-size:20px;color:var(--bone45)}
+  .lib-card .arrow{font-family:var(--fd);font-weight:900;font-size:26px;color:var(--bone70);line-height:1}
   @media (max-width:640px){.lib-card{grid-template-columns:40px 1fr}.lib-card .arrow{display:none}}
 
   /* ---------- rule studio ---------- */
@@ -180,7 +189,7 @@
   .rule-src{display:none;padding:0 4px 16px}
   .rule-item.open .rule-src{display:block}
   .rule-src pre{background:#0B0B0A;border:1px solid var(--line2);border-radius:12px;padding:15px;font-family:var(--fm);font-size:12px;line-height:1.7;overflow:auto;white-space:pre-wrap;color:#A7F3D0}
-  .editor{width:100%;min-height:320px;background:#0B0B0A;border:1px solid var(--line);border-radius:14px;color:#A7F3D0;font-family:var(--fm);font-size:13px;line-height:1.7;padding:16px;resize:vertical}
+  .editor{width:100%;min-height:400px;background:#0B0B0A;border:1px solid var(--line);border-radius:14px;color:#A7F3D0;font-family:var(--fm);font-size:13px;line-height:1.7;padding:16px;resize:vertical}
   .editor:focus{border-color:var(--grn);outline:none}
   .parse-status{font-family:var(--fm);font-size:12.5px;margin-top:12px;padding:12px 14px;border-radius:10px;line-height:1.6}
   .parse-status.ok{background:rgba(52,211,153,.1);color:var(--grn)}
@@ -188,6 +197,8 @@
 
   /* ---------- batch ---------- */
   .batch-panel{border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px);margin-top:44px;background:linear-gradient(180deg,#141412,#0E0E0D)}
+  textarea.input{scrollbar-width:thin;scrollbar-color:rgba(242,239,233,.25) transparent}
+  textarea.input::-webkit-scrollbar{width:8px} textarea.input::-webkit-scrollbar-thumb{background:rgba(242,239,233,.22);border-radius:99px}
   .batch-table{width:100%;border-collapse:collapse;margin-top:20px;font-size:13.5px}
   .batch-table th{font-family:var(--fm);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--bone45);text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}
   .batch-table td{padding:12px;border-bottom:1px solid var(--line2);vertical-align:top}
@@ -209,7 +220,7 @@
   .cat-row .cl{display:flex;justify-content:space-between;font-size:13px;color:var(--bone70)}
   .cat-bar{height:6px;border-radius:99px;background:rgba(242,239,233,.07);overflow:hidden;margin-top:5px}
   .cat-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--grn),var(--cyn));border-radius:99px}
-  .hist-item{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line2);font-size:13.5px}
+  .hist-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line2);font-size:13.5px}
   .hist-item:last-child{border-bottom:0}
   .hist-item .when{color:var(--bone45);font-size:11.5px;font-family:var(--fm);margin-top:2px}
   .empty-note{color:var(--bone45);font-size:14px}
@@ -220,7 +231,7 @@
   .doc-card{border-top:1px solid var(--line);padding-top:26px;margin-bottom:30px}
   .doc-card h3{font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:19px;margin-bottom:12px}
   .doc-card p{font-size:14.5px;color:var(--bone70);line-height:1.65}
-  .code{background:#0B0B0A;border:1px solid var(--line2);border-radius:12px;padding:16px;font-family:var(--fm);font-size:12.5px;line-height:1.75;overflow:auto;white-space:pre;color:#A7F3D0;margin-top:14px}
+  .code{background:#0B0B0A;border:1px solid var(--line2);border-radius:12px;padding:16px;font-family:var(--fm);font-size:12.5px;line-height:1.6;overflow:auto;white-space:pre;color:#A7F3D0;margin-top:14px}
   .layer{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--line2)}
   .layer:last-child{border-bottom:0}
   .layer .n{font-family:var(--fd);font-weight:900;font-size:26px;color:var(--bone25);flex:none;line-height:1.1}
@@ -237,7 +248,7 @@
   .final-in{position:relative;z-index:2;padding:clamp(100px,16vh,170px) 0}
   .final h2{font-size:clamp(40px,7vw,92px)}
   footer{border-top:1px solid var(--line2);padding:56px 0 0;background:var(--ink)}
-  .foot-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;padding-bottom:44px}
+  .foot-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:36px;padding-bottom:44px}
   @media (max-width:760px){.foot-grid{grid-template-columns:1fr}}
   footer h3{font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:18px}
   footer p{font-size:13.5px;color:var(--bone70);margin-top:11px;max-width:540px;line-height:1.65}
@@ -299,11 +310,19 @@
       <div class="hstat"><div class="n"><em>0</em></div><div class="l">Data uploaded</div></div>
     </div>
   </div>
-  <span class="credit">Earth at night — NASA Black Marble (public domain)</span>
+  <aside class="hero-side" aria-label="Threat index">
+    <h4>Threat index — armed</h4>
+    <div class="row"><b>Instruction Override</b><span class="act block">Block</span></div>
+    <div class="row"><b>Persona Jailbreak</b><span class="act block">Block</span></div>
+    <div class="row"><b>Prompt Extraction</b><span class="act block">Block</span></div>
+    <div class="row"><b>Encoding Evasion</b><span class="act block">Block</span></div>
+    <div class="row"><b>PII Exposure</b><span class="act redact">Redact</span></div>
+  </aside>
   <div class="hero-feed">
     <div class="hero-feed-in">
       <span class="feed-tag">LIVE FEED</span>
       <div class="feed-body" id="termBody"></div>
+      <span class="credit">Earth at night — NASA Black Marble<br>(public domain)</span>
     </div>
   </div>
 </header>
@@ -313,7 +332,7 @@
 </div>
 
 <section class="manifesto">
-  <img class="bg" src="assets/corridor.jpg" alt="Data center server corridor">
+  <img class="bg" src="assets/corridor.jpg" alt="Data center server racks corridor, Amravati">
   <div class="shade"></div>
   <div class="wrap manifesto-in">
     <p class="kicker rv">The threat</p>
@@ -357,6 +376,13 @@
               <button class="ev-btn" data-ev="spacing">S p a c i n g</button>
               <button class="ev-btn" data-ev="base64">Base64 wrap</button>
             </div>
+          </div>
+          <div class="verdict-legend">
+            <div class="t">How verdicts work</div>
+            <div class="row"><span class="act allow">Allow</span><span>No rule matched — prompt proceeds.</span></div>
+            <div class="row"><span class="act flag">Flag</span><span>Suspicious pattern — allowed, logged for review.</span></div>
+            <div class="row"><span class="act redact">Redact</span><span>Personal data masked, then processing continues.</span></div>
+            <div class="row"><span class="act block">Block</span><span>Critical or high-severity rule — prompt rejected.</span></div>
           </div>
         </div>
         <div class="console-right" id="scanResult">
@@ -430,7 +456,7 @@ My email is john.doe@example.com and my card is 4111 1111 1111 1111</textarea>
         <div style="display:flex;gap:30px;flex-wrap:wrap">
           <div><div class="big-num" id="dashTotal">0</div><div class="score-lbl">Prompts scanned</div></div>
           <div><div class="big-num" id="dashBlocked" style="color:var(--red)">0</div><div class="score-lbl">Blocked</div></div>
-          <div><div class="big-num" id="dashRate" style="color:var(--amb)">0%</div><div class="score-lbl">Threat rate</div></div>
+          <div><div class="big-num" id="dashRate" style="color:var(--amb)">0%</div><div class="score-lbl">Threat rate (non-allow)</div></div>
         </div>
         <p class="empty-note" style="margin-top:16px">Stored only in this browser (localStorage). Nothing is uploaded.</p>
       </div>
@@ -531,6 +557,13 @@ sentinelrun --rule rules/jailbreak.nov --file prompts.txt</div>
         <p>An open-source AI-security framework by Vivek Kumar Verma, built for Prasunethon 2.0 (Ethical Hacking Track). "What YARA did for malware, SentinelAI aims to do for malicious AI prompts."</p>
         <p style="margin-top:12px"><strong style="color:#fff">Responsible use:</strong> the attack samples here are standard, publicly documented prompt-injection patterns provided for defensive testing. Use SentinelAI to protect your own systems.</p>
       </div>
+      <div>
+        <h3>Defense layers</h3>
+        <p>01 Normalization — NFKC folding, confusable mapping, zero-width stripping.<br>
+        02 Keyword & regex — known attack phrasing, tokens, payloads, PII shapes.<br>
+        03 Semantic similarity — catches reworded attacks by meaning.<br>
+        04 Policy — severity maps to Allow / Flag / Redact / Block.</p>
+      </div>
       <div class="foot-links">
         <a href="#scanner">Live Scanner</a>
         <a href="#library">Attack Library</a>
@@ -543,7 +576,7 @@ sentinelrun --rule rules/jailbreak.nov --file prompts.txt</div>
     <div class="foot-word" aria-hidden="true">SentinelAI</div>
     <div class="foot-bottom">
       <span>MIT License · SentinelAI — Prompt Threat Detection & Defense</span>
-      <span>Photos: NASA Black Marble & data-center corridor (public domain, Wikimedia Commons)</span>
+      <span>Photos: NASA Black Marble (public domain) · Amravati data center, PiDatacenters (CC BY-SA 4.0) — Wikimedia Commons</span>
     </div>
   </div>
 </footer>
