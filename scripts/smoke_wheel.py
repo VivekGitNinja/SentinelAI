@@ -32,7 +32,7 @@ def run(command, **kwargs):
 
 def main() -> None:
     version = get_version()
-    wheel = ROOT / "dist" / f"sentinelai.hunting-{version}-py3-none-any.whl"
+    wheel = next(iter(sorted((ROOT / "dist").glob(f"sentinelai*hunting-{version}-py3-none-any.whl"))), ROOT / "dist" / f"sentinelai.hunting-{version}-py3-none-any.whl")
     if not wheel.is_file():
         raise SystemExit(f"Built wheel not found: {wheel}")
 

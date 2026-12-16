@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 SDIST_REQUIRED_FILES = {
-    "LICENCE",
+    "LICENSE",
     "README.md",
     "ARCHITECTURE.md",
     "CHANGELOG.md",
@@ -42,13 +42,13 @@ SDIST_REQUIRED_FILES = {
     "tests/test_sdk_components.py",
     "tests/test_semantics.py",
     "tests/test_static_security.py",
-    "sentinelai._version.py",
-    "sentinelai.utils/log_buffer.py",
+    "sentinelai/_version.py",
+    "sentinelai/utils/log_buffer.py",
 }
 
 WHEEL_REQUIRED_FILES = {
-    "sentinelai._version.py",
-    "sentinelai.utils/log_buffer.py",
+    "sentinelai/_version.py",
+    "sentinelai/utils/log_buffer.py",
 }
 
 REQUIRED_PROJECT_URL_LABELS = {
@@ -69,13 +69,17 @@ def get_version() -> str:
 
 
 def normalized_sdist_names(sdist: Path, version: str) -> set[str]:
-    prefix = f"sentinelai.hunting-{version}/"
+    # setuptools may normalize the dotted distribution name to underscores
+    prefixes = (f"sentinelai.hunting-{version}/", f"sentinelai_hunting-{version}/")
     with tarfile.open(sdist, "r:gz") as archive:
         names = set()
         for member in archive.getmembers():
-            if not member.isfile() or not member.name.startswith(prefix):
+            if not member.isfile():
                 continue
-            names.add(member.name.removeprefix(prefix))
+            for prefix in prefixes:
+                if member.name.startswith(prefix):
+                    names.add(member.name.removeprefix(prefix))
+                    break
         return names
 
 
@@ -85,9 +89,11 @@ def wheel_names(wheel: Path) -> set[str]:
 
 
 def wheel_metadata(wheel: Path, version: str) -> str:
-    metadata_path = f"sentinelai.hunting-{version}.dist-info/METADATA"
     with zipfile.ZipFile(wheel) as archive:
-        return archive.read(metadata_path).decode("utf-8")
+        for name in archive.namelist():
+            if name.endswith(".dist-info/METADATA"):
+                return archive.read(name).decode("utf-8")
+    raise RuntimeError(f"METADATA not found in wheel: {wheel}")
 
 
 def require_subset(required: set[str], actual: set[str], artifact: Path) -> None:
@@ -99,8 +105,11 @@ def require_subset(required: set[str], actual: set[str], artifact: Path) -> None
 
 def main() -> None:
     version = get_version()
-    sdist = ROOT / "dist" / f"sentinelai.hunting-{version}.tar.gz"
-    wheel = ROOT / "dist" / f"sentinelai.hunting-{version}-py3-none-any.whl"
+    dist = ROOT / "dist"
+    sdists = sorted(dist.glob(f"sentinelai*hunting-{version}.tar.gz"))
+    wheels = sorted(dist.glob(f"sentinelai*hunting-{version}-py3-none-any.whl"))
+    sdist = sdists[0] if sdists else dist / f"sentinelai.hunting-{version}.tar.gz"
+    wheel = wheels[0] if wheels else dist / f"sentinelai.hunting-{version}-py3-none-any.whl"
 
     if not sdist.is_file():
         raise SystemExit(f"Built sdist not found: {sdist}")
