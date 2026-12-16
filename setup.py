@@ -35,8 +35,8 @@ test_requirements = [
 ]
 
 docs_requirements = [
-    "mkdocs~=1.5.3",
-    "mkdocs-material~=9.5.9",
+    "mkdocs~=1.6.1",
+    "mkdocs-material~=9.7.7",
 ]
 
 lint_requirements = [
